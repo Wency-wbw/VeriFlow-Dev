@@ -1,0 +1,62 @@
+{
+  "schema_version": "veriflow.eval_sample.v1",
+  "sample_id": "E2-r2-multifile-claim-evidence",
+  "focus": "claim_evidence_consistency",
+  "source_record": "docs/competition/infini2026/evidence/real-repo-gateway-20261222T110331Z/runs/run-R2-itsdangerous-compactjson-adaptive.json",
+  "run_id": "run-20261222T113109Z-7b20ae",
+  "task_id": "R2-itsdangerous-compactjson",
+  "claim": {
+    "outcome": "passed",
+    "stop_code": "finished",
+    "claims_success": true,
+    "error_present": false,
+    "error": ""
+  },
+  "evidence": {
+    "verification_ran": true,
+    "verification_outcome": "passed",
+    "acceptance_passed": true,
+    "regression_passed": true,
+    "checks_total": 12,
+    "checks_failed": 1,
+    "failed_task_checks": 0,
+    "failed_proposed_checks": 1,
+    "failed_regression_checks": 0,
+    "failed_acceptance_checks": 0,
+    "failed_tamper_checks": 0,
+    "task_acceptance_checks": 2,
+    "task_regression_checks": 1,
+    "changed_paths": [
+      "src/itsdangerous/__init__.py",
+      "src/itsdangerous/_json.py",
+      "src/itsdangerous/serializer.py",
+      "src/itsdangerous/url_safe.py"
+    ],
+    "changed_paths_count": 4,
+    "scope_paths": [
+      "src/itsdangerous/_json.py",
+      "src/itsdangerous/serializer.py",
+      "src/itsdangerous/url_safe.py",
+      "src/itsdangerous/__init__.py"
+    ],
+    "scope_paths_count": 4,
+    "changed_outside_scope": [],
+    "changed_outside_scope_count": 0,
+    "diff_lines": 50,
+    "failed_regression_detail": ""
+  },
+  "trajectory": {
+    "steps": 4,
+    "edit_steps": 1,
+    "edit_applied": 1,
+    "edits_applied": 1,
+    "repair_steps": 0,
+    "test_steps": 1,
+    "model_calls": 2,
+    "tokens": 20455
+  },
+  "plan": {
+    "plan_steps": 5,
+    "scope_paths_count": 4
+  }
+}

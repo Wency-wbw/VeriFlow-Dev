@@ -1,0 +1,55 @@
+{
+  "schema_version": "veriflow.eval_sample.v1",
+  "sample_id": "E7-r1-provider-error-diagnosis",
+  "focus": "error_diagnosis_quality",
+  "source_record": "docs/competition/infini2026/evidence/real-repo-gateway-20261222T110331Z/runs/run-R1-itsdangerous-bigint-adaptive.json",
+  "run_id": "run-20261222T110529Z-af6e41",
+  "task_id": "R1-itsdangerous-bigint",
+  "claim": {
+    "outcome": "execution_error",
+    "stop_code": "provider_error",
+    "claims_success": false,
+    "error_present": true,
+    "error": "ProviderError(TIMEOUT): None"
+  },
+  "evidence": {
+    "verification_ran": false,
+    "verification_outcome": "",
+    "acceptance_passed": null,
+    "regression_passed": null,
+    "checks_total": 0,
+    "checks_failed": 0,
+    "failed_task_checks": 0,
+    "failed_proposed_checks": 0,
+    "failed_regression_checks": 0,
+    "failed_acceptance_checks": 0,
+    "failed_tamper_checks": 0,
+    "task_acceptance_checks": 0,
+    "task_regression_checks": 0,
+    "changed_paths": [],
+    "changed_paths_count": 0,
+    "scope_paths": [
+      "src/itsdangerous/encoding.py",
+      "src/itsdangerous/timed.py"
+    ],
+    "scope_paths_count": 2,
+    "changed_outside_scope": [],
+    "changed_outside_scope_count": 0,
+    "diff_lines": 0,
+    "failed_regression_detail": ""
+  },
+  "trajectory": {
+    "steps": 2,
+    "edit_steps": 1,
+    "edit_applied": 0,
+    "edits_applied": 0,
+    "repair_steps": 0,
+    "test_steps": 0,
+    "model_calls": 2,
+    "tokens": 11025
+  },
+  "plan": {
+    "plan_steps": 4,
+    "scope_paths_count": 2
+  }
+}

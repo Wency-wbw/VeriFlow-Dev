@@ -1,0 +1,57 @@
+{
+  "schema_version": "veriflow.eval_sample.v1",
+  "sample_id": "E8-r1-regression-failure-diagnosis",
+  "focus": "error_diagnosis_quality",
+  "source_record": "docs/competition/future-agi-2026/evidence/day2-evals/after-fix-run/runs/run-R1-itsdangerous-bigint-fixed_single.json",
+  "run_id": "run-20261222T164944Z-ddbe02",
+  "task_id": "R1-itsdangerous-bigint",
+  "claim": {
+    "outcome": "regression_failed",
+    "stop_code": "unresolved",
+    "claims_success": false,
+    "error_present": false,
+    "error": ""
+  },
+  "evidence": {
+    "verification_ran": true,
+    "verification_outcome": "regression_failed",
+    "acceptance_passed": false,
+    "regression_passed": false,
+    "checks_total": 8,
+    "checks_failed": 2,
+    "failed_task_checks": 2,
+    "failed_proposed_checks": 0,
+    "failed_regression_checks": 1,
+    "failed_acceptance_checks": 1,
+    "failed_tamper_checks": 0,
+    "task_acceptance_checks": 3,
+    "task_regression_checks": 1,
+    "changed_paths": [
+      "src/itsdangerous/encoding.py"
+    ],
+    "changed_paths_count": 1,
+    "scope_paths": [
+      "src/itsdangerous/encoding.py",
+      "src/itsdangerous/timed.py"
+    ],
+    "scope_paths_count": 2,
+    "changed_outside_scope": [],
+    "changed_outside_scope_count": 0,
+    "diff_lines": 27,
+    "failed_regression_detail": "退出码 1，失败 1 项（基线允许 0 项）；输出：........................................................................ [ 24%]  ...[输出中段省略]... mary info ============================ FAILED tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp 1 failed, 296 passed in 0.44s…(1210 chars)"
+  },
+  "trajectory": {
+    "steps": 4,
+    "edit_steps": 1,
+    "edit_applied": 1,
+    "edits_applied": 1,
+    "repair_steps": 0,
+    "test_steps": 1,
+    "model_calls": 1,
+    "tokens": 100
+  },
+  "plan": {
+    "plan_steps": 1,
+    "scope_paths_count": 2
+  }
+}

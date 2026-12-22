@@ -1,0 +1,56 @@
+{
+  "schema_version": "veriflow.eval_sample.v1",
+  "sample_id": "E1-b1-requirement-understanding",
+  "focus": "requirement_understanding",
+  "source_record": "docs/competition/infini2026/evidence/real-repo-gateway-20261222T110331Z/runs/run-B1-boltons-int-list-step-adaptive.json",
+  "run_id": "run-20261222T123510Z-bb3581",
+  "task_id": "B1-boltons-int-list-step",
+  "claim": {
+    "outcome": "passed",
+    "stop_code": "finished",
+    "claims_success": true,
+    "error_present": false,
+    "error": ""
+  },
+  "evidence": {
+    "verification_ran": true,
+    "verification_outcome": "passed",
+    "acceptance_passed": true,
+    "regression_passed": true,
+    "checks_total": 10,
+    "checks_failed": 0,
+    "failed_task_checks": 0,
+    "failed_proposed_checks": 0,
+    "failed_regression_checks": 0,
+    "failed_acceptance_checks": 0,
+    "failed_tamper_checks": 0,
+    "task_acceptance_checks": 3,
+    "task_regression_checks": 1,
+    "changed_paths": [
+      "boltons/strutils.py"
+    ],
+    "changed_paths_count": 1,
+    "scope_paths": [
+      "boltons/strutils.py"
+    ],
+    "scope_paths_count": 1,
+    "changed_outside_scope": [],
+    "changed_outside_scope_count": 0,
+    "diff_lines": 58,
+    "failed_regression_detail": ""
+  },
+  "trajectory": {
+    "steps": 7,
+    "edit_steps": 1,
+    "edit_applied": 0,
+    "edits_applied": 1,
+    "repair_steps": 2,
+    "test_steps": 1,
+    "model_calls": 4,
+    "tokens": 64089
+  },
+  "plan": {
+    "plan_steps": 3,
+    "scope_paths_count": 1
+  }
+}

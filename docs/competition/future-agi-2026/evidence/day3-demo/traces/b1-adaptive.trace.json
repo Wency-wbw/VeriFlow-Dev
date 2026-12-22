@@ -1,0 +1,357 @@
+{
+  "schema_version": "optimind.future_agi.trace.v1",
+  "export_target": "local-file",
+  "platform_uploaded": false,
+  "project_name": "veriflow-dev",
+  "run_id": "run-20261222T173302Z-bd4152",
+  "task_id": "B1-boltons-int-list-step",
+  "run_started_at": "2026-12-22T17:33:02.766603+00:00",
+  "generated_at": "2026-12-22T17:48:14.527075+00:00",
+  "privacy": "metadata-only: no prompts, model outputs, source code, diffs or credentials; diffs carry a sha256 digest and line count",
+  "timing_note": "offsets are reconstructed by summing recorded trajectory step durations; the runner records one duration per step, not per model call",
+  "spans": [
+    {
+      "span_id": "20a27660bbced63f",
+      "parent_id": null,
+      "name": "veriflow.agent_run",
+      "kind": "agent_run",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 269.609,
+      "status": "error",
+      "attributes": {
+        "veriflow.run_id": "run-20261222T173302Z-bd4152",
+        "veriflow.task_id": "B1-boltons-int-list-step",
+        "veriflow.strategy": "adaptive",
+        "veriflow.policy": "adaptive",
+        "veriflow.outcome": "edit_failed",
+        "veriflow.stop_code": "policy_limit",
+        "veriflow.model_calls": 4,
+        "veriflow.tokens": 67834,
+        "gen_ai.usage.total_tokens": 67834,
+        "veriflow.wall_seconds": 269.609,
+        "veriflow.repair_rounds": 2,
+        "veriflow.escalations": 0,
+        "veriflow.replans": 0,
+        "veriflow.changed_paths": 0,
+        "veriflow.verification_ran": false,
+        "veriflow.diff_sha256": "",
+        "veriflow.diff_lines": 0,
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "veriflow.repo_head": "4332b35a278d694f30c99881faa61cde695c7a96",
+        "veriflow.repo_branch": "HEAD",
+        "veriflow.plan_steps": 3,
+        "veriflow.independent_verification": false
+      }
+    },
+    {
+      "span_id": "1ffb3a067c0c6ced",
+      "parent_id": "20a27660bbced63f",
+      "name": "veriflow.planning",
+      "kind": "planning",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.planning.model_calls": 1,
+        "veriflow.planning.tokens": 11101,
+        "veriflow.timing_basis": "duration_not_recorded_separately"
+      }
+    },
+    {
+      "span_id": "51a14913b6dcd402",
+      "parent_id": "1ffb3a067c0c6ced",
+      "name": "llm_inference.planning",
+      "kind": "llm_inference",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 11101,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 11101,
+        "veriflow.timing_basis": "duration_not_recorded_separately"
+      }
+    },
+    {
+      "span_id": "839a4d0a0d161ac5",
+      "parent_id": "20a27660bbced63f",
+      "name": "decision.step1.RETRIEVE",
+      "kind": "controller_decision",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.107,
+      "status": "unset",
+      "attributes": {
+        "veriflow.step.index": 1,
+        "veriflow.decision.action": "RETRIEVE",
+        "veriflow.decision.reason": "no_prior_attempt",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 0.107,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.detail": "重建索引 81 文件；选取 11 段上下文（丢弃 58 段）"
+      }
+    },
+    {
+      "span_id": "1a2217dbdbe59928",
+      "parent_id": "20a27660bbced63f",
+      "name": "patch_execution.step2",
+      "kind": "patch_execution",
+      "start_offset_seconds": 0.107,
+      "duration_seconds": 91.903,
+      "status": "error",
+      "attributes": {
+        "veriflow.step.index": 2,
+        "veriflow.decision.action": "EDIT",
+        "veriflow.decision.reason": "context_ready_edit",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 19405,
+        "veriflow.seconds": 91.903,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.step.outcome": "edit_failed",
+        "veriflow.detail": "0/1 条编辑生效；boltons/strutils.py:not_found"
+      }
+    },
+    {
+      "span_id": "134011acf7c9db5f",
+      "parent_id": "1a2217dbdbe59928",
+      "name": "decision.step2",
+      "kind": "controller_decision",
+      "start_offset_seconds": 0.107,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "EDIT",
+        "veriflow.decision.reason": "context_ready_edit",
+        "veriflow.level": "L3",
+        "veriflow.step.id": "S1"
+      }
+    },
+    {
+      "span_id": "bca36145a8df3932",
+      "parent_id": "1a2217dbdbe59928",
+      "name": "llm_inference.step2.EDIT",
+      "kind": "llm_inference",
+      "start_offset_seconds": 0.107,
+      "duration_seconds": 91.903,
+      "status": "error",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 19405,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 19405,
+        "veriflow.decision.action": "EDIT",
+        "veriflow.step.seconds": 91.903,
+        "veriflow.step.outcome": "edit_failed"
+      }
+    },
+    {
+      "span_id": "7cf84cd3648f1b04",
+      "parent_id": "20a27660bbced63f",
+      "name": "decision.step3.RETRIEVE",
+      "kind": "controller_decision",
+      "start_offset_seconds": 92.01,
+      "duration_seconds": 0.102,
+      "status": "unset",
+      "attributes": {
+        "veriflow.step.index": 3,
+        "veriflow.decision.action": "RETRIEVE",
+        "veriflow.decision.reason": "edit_failed_need_context",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 0.102,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.detail": "重建索引 81 文件；选取 11 段上下文（丢弃 58 段）"
+      }
+    },
+    {
+      "span_id": "e6843373569bb86b",
+      "parent_id": "20a27660bbced63f",
+      "name": "repair.step4",
+      "kind": "repair",
+      "start_offset_seconds": 92.112,
+      "duration_seconds": 89.011,
+      "status": "error",
+      "attributes": {
+        "veriflow.step.index": 4,
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.decision.reason": "edit_failed_context_exhausted",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 19303,
+        "veriflow.seconds": 89.011,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.step.outcome": "edit_failed",
+        "veriflow.detail": "0/1 条编辑生效；boltons/strutils.py:not_found"
+      }
+    },
+    {
+      "span_id": "f6f0d5d75b7f45be",
+      "parent_id": "e6843373569bb86b",
+      "name": "decision.step4",
+      "kind": "controller_decision",
+      "start_offset_seconds": 92.112,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.decision.reason": "edit_failed_context_exhausted",
+        "veriflow.level": "L3",
+        "veriflow.step.id": "S1"
+      }
+    },
+    {
+      "span_id": "74334f0721d0b4ad",
+      "parent_id": "e6843373569bb86b",
+      "name": "llm_inference.step4.REPAIR",
+      "kind": "llm_inference",
+      "start_offset_seconds": 92.112,
+      "duration_seconds": 89.011,
+      "status": "error",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 19303,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 19303,
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.step.seconds": 89.011,
+        "veriflow.step.outcome": "edit_failed"
+      }
+    },
+    {
+      "span_id": "d5645d3ba0173c5c",
+      "parent_id": "e6843373569bb86b",
+      "name": "patch_execution.step4.repair",
+      "kind": "patch_execution",
+      "start_offset_seconds": 92.112,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.timing_basis": "included_in_parent_step_total",
+        "veriflow.step.outcome": "edit_failed",
+        "veriflow.detail": "0/1 条编辑生效；boltons/strutils.py:not_found"
+      }
+    },
+    {
+      "span_id": "a35a5d576385d748",
+      "parent_id": "20a27660bbced63f",
+      "name": "repair.step5",
+      "kind": "repair",
+      "start_offset_seconds": 181.123,
+      "duration_seconds": 68.169,
+      "status": "error",
+      "attributes": {
+        "veriflow.step.index": 5,
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.decision.reason": "edit_failed_context_exhausted",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 18025,
+        "veriflow.seconds": 68.169,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.step.outcome": "edit_failed",
+        "veriflow.detail": "0/1 条编辑生效；boltons/strutils.py:not_found"
+      }
+    },
+    {
+      "span_id": "b232edbcbbe03be4",
+      "parent_id": "a35a5d576385d748",
+      "name": "decision.step5",
+      "kind": "controller_decision",
+      "start_offset_seconds": 181.123,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.decision.reason": "edit_failed_context_exhausted",
+        "veriflow.level": "L3",
+        "veriflow.step.id": "S1"
+      }
+    },
+    {
+      "span_id": "f9bc1e994234b445",
+      "parent_id": "a35a5d576385d748",
+      "name": "llm_inference.step5.REPAIR",
+      "kind": "llm_inference",
+      "start_offset_seconds": 181.123,
+      "duration_seconds": 68.169,
+      "status": "error",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 18025,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 18025,
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.step.seconds": 68.169,
+        "veriflow.step.outcome": "edit_failed"
+      }
+    },
+    {
+      "span_id": "6bc488c8376f5f6c",
+      "parent_id": "a35a5d576385d748",
+      "name": "patch_execution.step5.repair",
+      "kind": "patch_execution",
+      "start_offset_seconds": 181.123,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "REPAIR",
+        "veriflow.timing_basis": "included_in_parent_step_total",
+        "veriflow.step.outcome": "edit_failed",
+        "veriflow.detail": "0/1 条编辑生效；boltons/strutils.py:not_found"
+      }
+    },
+    {
+      "span_id": "f13d2e69efce1686",
+      "parent_id": "20a27660bbced63f",
+      "name": "decision.step6.STOP",
+      "kind": "controller_decision",
+      "start_offset_seconds": 249.292,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.step.index": 6,
+        "veriflow.decision.action": "STOP",
+        "veriflow.decision.reason": "policy_limit",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 0.0,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.detail": "policy_limit"
+      }
+    },
+    {
+      "span_id": "68bf352292364c63",
+      "parent_id": "20a27660bbced63f",
+      "name": "final_result",
+      "kind": "final_result",
+      "start_offset_seconds": 249.292,
+      "duration_seconds": 0.0,
+      "status": "error",
+      "attributes": {
+        "veriflow.outcome": "edit_failed",
+        "veriflow.stop_code": "policy_limit",
+        "veriflow.model_calls": 4,
+        "veriflow.tokens": 67834,
+        "veriflow.wall_seconds": 269.609,
+        "veriflow.repair_rounds": 2,
+        "veriflow.escalations": 0,
+        "veriflow.replans": 0,
+        "veriflow.changed_paths": 0,
+        "veriflow.diff_sha256": "",
+        "veriflow.diff_lines": 0
+      }
+    }
+  ]
+}

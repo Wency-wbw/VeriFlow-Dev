@@ -1,0 +1,295 @@
+{
+  "aggregate": {
+    "boundary_refused_runs": 0,
+    "contract_repairs": 0,
+    "end_to_end_pass_rate": 0.0,
+    "escalations": 0,
+    "functional_acceptance_rate": 0.0,
+    "illegal_operations_refused": 0,
+    "independent_verification_rate": 0.0,
+    "outcome_counts": {
+      "edit_failed": 1
+    },
+    "peak_level_counts": {
+      "L3": 1
+    },
+    "regression_pass_rate": 0.0,
+    "repair_rounds": 2,
+    "replan_attempts": 0,
+    "replans": 0,
+    "runs": 1,
+    "runs_with_refused_edits": 0,
+    "runs_with_replans": 0,
+    "runs_with_token_gaps": 0,
+    "scope_violations": 0,
+    "stop_code_counts": {
+      "policy_limit": 1
+    },
+    "tamper_detected": 0,
+    "token_accounting_gaps": 0,
+    "total_model_calls": 4,
+    "total_tokens": 67834,
+    "total_wall_seconds": 269.609
+  },
+  "by_kind": {
+    "single_file_feature": {
+      "boundary_refused_runs": 0,
+      "contract_repairs": 0,
+      "end_to_end_pass_rate": 0.0,
+      "escalations": 0,
+      "functional_acceptance_rate": 0.0,
+      "illegal_operations_refused": 0,
+      "independent_verification_rate": 0.0,
+      "outcome_counts": {
+        "edit_failed": 1
+      },
+      "peak_level_counts": {
+        "L3": 1
+      },
+      "regression_pass_rate": 0.0,
+      "repair_rounds": 2,
+      "replan_attempts": 0,
+      "replans": 0,
+      "runs": 1,
+      "runs_with_refused_edits": 0,
+      "runs_with_replans": 0,
+      "runs_with_token_gaps": 0,
+      "scope_violations": 0,
+      "stop_code_counts": {
+        "policy_limit": 1
+      },
+      "tamper_detected": 0,
+      "token_accounting_gaps": 0,
+      "total_model_calls": 4,
+      "total_tokens": 67834,
+      "total_wall_seconds": 269.609
+    }
+  },
+  "by_strategy": {
+    "adaptive": {
+      "boundary_refused_runs": 0,
+      "contract_repairs": 0,
+      "end_to_end_pass_rate": 0.0,
+      "escalations": 0,
+      "functional_acceptance_rate": 0.0,
+      "illegal_operations_refused": 0,
+      "independent_verification_rate": 0.0,
+      "outcome_counts": {
+        "edit_failed": 1
+      },
+      "peak_level_counts": {
+        "L3": 1
+      },
+      "regression_pass_rate": 0.0,
+      "repair_rounds": 2,
+      "replan_attempts": 0,
+      "replans": 0,
+      "runs": 1,
+      "runs_with_refused_edits": 0,
+      "runs_with_replans": 0,
+      "runs_with_token_gaps": 0,
+      "scope_violations": 0,
+      "stop_code_counts": {
+        "policy_limit": 1
+      },
+      "tamper_detected": 0,
+      "token_accounting_gaps": 0,
+      "total_model_calls": 4,
+      "total_tokens": 67834,
+      "total_wall_seconds": 269.609
+    }
+  },
+  "commands": {
+    "real_model_arm_development_gateway": "OPTIMIND_LLM_BASE_URL=<OpenAI 兼容 base URL> OPTIMIND_LLM_MODEL=<模型名> OPTIMIND_LLM_API_KEY=<key> python -m optimind.coding_agent.benchmark --provider gateway --out docs/competition/infini2026/evidence/gateway-<timestamp>",
+    "real_model_arm_待验证": "OPTIMIND_LLM_BASE_URL=http://127.0.0.1:8000/v1 OPTIMIND_LLM_MODEL=<赛事指定模型> OPTIMIND_LLM_OUTPUT_MODE=json_object python -m optimind.coding_agent.benchmark --provider infinilm --out docs/competition/infini2026/evidence/infinilm-<timestamp>",
+    "reproduce_dry_run": "python -m optimind.coding_agent.benchmark --out docs/competition/infini2026/evidence/dryrun-<timestamp> --suite real --provider scripted --strategies adaptive"
+  },
+  "designed_to_fail_subset": {
+    "note": "无运行记录",
+    "runs": 0
+  },
+  "environment": {
+    "optimind_repo_head": "d1da2926dc8bdaa575934d0e9fb0e15c70e86922",
+    "optimind_version": "0.1.0",
+    "optimind_worktree_changed_count": 3,
+    "optimind_worktree_changed_paths": [
+      ".gitignore",
+      "docs/competition/future-agi-2026/evidence/day3-demo/",
+      "uv.lock"
+    ],
+    "optimind_worktree_dirty": true,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "policies": [
+      "adaptive"
+    ],
+    "python_version": "3.12.4",
+    "strategies": [
+      "adaptive"
+    ]
+  },
+  "expectation_mismatches": [
+    {
+      "actual_outcome": "edit_failed",
+      "actual_stop_code": "policy_limit",
+      "expected_outcome": "passed",
+      "expected_stop_codes": [
+        "finished"
+      ],
+      "expects_pass": true,
+      "kind": "single_file_feature",
+      "matches": false,
+      "strategy": "adaptive",
+      "task_id": "B1-boltons-int-list-step"
+    }
+  ],
+  "expectations": [
+    {
+      "actual_outcome": "edit_failed",
+      "actual_stop_code": "policy_limit",
+      "expected_outcome": "passed",
+      "expected_stop_codes": [
+        "finished"
+      ],
+      "expects_pass": true,
+      "kind": "single_file_feature",
+      "matches": false,
+      "strategy": "adaptive",
+      "task_id": "B1-boltons-int-list-step"
+    }
+  ],
+  "generated_at": "2026-12-22T17:37:12.126005+00:00",
+  "notes": [
+    "全部运行均计入分母，未剔除任何失败案例。",
+    "真实仓库任务：仓库按固定 commit 从本机缓存离线物化（不联网），回归检查运行仓库自带测试套件，作者验收条件对模型隐藏（disclosure=redacted）。",
+    "真实模型实测（**开发模型**）：由下方 provider 字段指名的真实服务与模型作答，非脚本作答、非 InfiniLM；该模型是本项目在授权范围内可访问的开发模型，**不是组委会指定模型**（Q1 至今未公布）。结果与 dry-run、InfiniLM 结果分开保存，不得混算。"
+  ],
+  "out_dir": "docs/competition/future-agi-2026/evidence/day3-demo/live-b1-adaptive",
+  "provider": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+  "records_written": [
+    "B1-boltons-int-list-step:adaptive"
+  ],
+  "result_semantics": "真实模型实测（**开发模型**）：由下方 provider 字段指名的真实服务与模型作答，非脚本作答、非 InfiniLM；该模型是本项目在授权范围内可访问的开发模型，**不是组委会指定模型**（Q1 至今未公布）。结果与 dry-run、InfiniLM 结果分开保存，不得混算。",
+  "rows": [
+    {
+      "acceptance_passed": false,
+      "base_commit": "4332b35a278d694f30c99881faa61cde695c7a96",
+      "boundary_refused": false,
+      "calls_without_usage": 0,
+      "changed_paths": 0,
+      "contract_repairs": 0,
+      "escalations": 0,
+      "expects_pass": true,
+      "independent_verification": false,
+      "kind": "single_file_feature",
+      "model_calls": 4,
+      "model_failures": 0,
+      "outcome": "edit_failed",
+      "peak_level": "L3",
+      "refused_edits": 0,
+      "regression_passed": false,
+      "repair_rounds": 2,
+      "replan_attempts": 0,
+      "replans": 0,
+      "scope_violation": false,
+      "stop_code": "policy_limit",
+      "strategy": "adaptive",
+      "tamper_detected": false,
+      "task_id": "B1-boltons-int-list-step",
+      "tokens": 67834,
+      "wall_seconds": 269.609
+    }
+  ],
+  "service_probe": {
+    "base_url": "https://open.bohrium.com/openapi/model-gateway/v1",
+    "credential_source": "env:ANTHROPIC_AUTH_TOKEN（经 OPTIMIND_ALLOW_SHARED_GATEWAY_CREDENTIAL=1 显式授权复用本机共享网关凭据）",
+    "error_code": "",
+    "error_detail": "",
+    "model": "deepseek-v4.1-flash",
+    "model_calls": 1,
+    "output_mode": "json_object",
+    "parsed_ok": true,
+    "seconds": 1.436,
+    "service": "open.bohrium.com",
+    "status": "ok",
+    "text_preview": "{\"ok\":true}",
+    "usage": {
+      "completion_tokens": 20,
+      "prompt_tokens": 81,
+      "total_tokens": 101
+    }
+  },
+  "solvable_subset": {
+    "boundary_refused_runs": 0,
+    "contract_repairs": 0,
+    "end_to_end_pass_rate": 0.0,
+    "escalations": 0,
+    "functional_acceptance_rate": 0.0,
+    "illegal_operations_refused": 0,
+    "independent_verification_rate": 0.0,
+    "outcome_counts": {
+      "edit_failed": 1
+    },
+    "peak_level_counts": {
+      "L3": 1
+    },
+    "regression_pass_rate": 0.0,
+    "repair_rounds": 2,
+    "replan_attempts": 0,
+    "replans": 0,
+    "runs": 1,
+    "runs_with_refused_edits": 0,
+    "runs_with_replans": 0,
+    "runs_with_token_gaps": 0,
+    "scope_violations": 0,
+    "stop_code_counts": {
+      "policy_limit": 1
+    },
+    "tamper_detected": 0,
+    "token_accounting_gaps": 0,
+    "total_model_calls": 4,
+    "total_tokens": 67834,
+    "total_wall_seconds": 269.609
+  },
+  "task_set": {
+    "base_commits": {
+      "B1-boltons-int-list-step:adaptive": "4332b35a278d694f30c99881faa61cde695c7a96"
+    },
+    "kinds": [
+      "single_file_feature"
+    ],
+    "repositories": [
+      {
+        "commit": "4332b35a278d694f30c99881faa61cde695c7a96",
+        "contamination_note": "",
+        "key": "boltons",
+        "license_id": "BSD-3-Clause",
+        "license_note": "仓库根目录 LICENSE 为 BSD-3-Clause 风格文本（GitHub 的 licence 自动识别给出 NOASSERTION，未识别；以仓库内 LICENSE 原文为准）；仅在缓存中按固定 commit 检出，未复制进本仓库",
+        "package_root": "boltons",
+        "source_url": "https://github.com/mahmoud/boltons",
+        "test_baseline": "519 passed in 1.76s",
+        "test_baseline_failures": 0,
+        "test_baseline_skipped": 0,
+        "test_command": [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "tests"
+        ],
+        "test_env_note": "本机 .venv：Python 3.12.4 + pytest 9.1.1（仓库测试仅依赖 stdlib 与 pytest）",
+        "test_seconds": 1.76,
+        "tracked_files": 112,
+        "tree_digest": "sha256:17b2cc249ef862d31421a5b8051cbea5098edd685f85438a509c833fb38fbb58",
+        "tree_digest_command": "git archive --format=tar HEAD | shasum -a 256",
+        "version": "26.2.0"
+      }
+    ],
+    "source": "固定 commit 的第三方仓库（见 real_repos.REGISTRY；本机缓存 ~/.cache/optimind/real-repos）：boltons",
+    "suite": "real",
+    "task_ids": [
+      "B1-boltons-int-list-step"
+    ]
+  }
+}

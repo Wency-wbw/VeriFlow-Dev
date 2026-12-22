@@ -1,0 +1,266 @@
+{
+  "aggregate": {
+    "boundary_refused_runs": 0,
+    "contract_repairs": 0,
+    "end_to_end_pass_rate": 0.0,
+    "escalations": 0,
+    "functional_acceptance_rate": 0.0,
+    "illegal_operations_refused": 0,
+    "independent_verification_rate": 0.0,
+    "outcome_counts": {
+      "regression_failed": 1
+    },
+    "peak_level_counts": {
+      "L1": 1
+    },
+    "regression_pass_rate": 0.0,
+    "repair_rounds": 0,
+    "replan_attempts": 0,
+    "replans": 0,
+    "runs": 1,
+    "runs_with_refused_edits": 0,
+    "runs_with_replans": 0,
+    "runs_with_token_gaps": 0,
+    "scope_violations": 0,
+    "stop_code_counts": {
+      "unresolved": 1
+    },
+    "tamper_detected": 0,
+    "token_accounting_gaps": 0,
+    "total_model_calls": 1,
+    "total_tokens": 100,
+    "total_wall_seconds": 1.086
+  },
+  "by_kind": {
+    "boundary_condition": {
+      "boundary_refused_runs": 0,
+      "contract_repairs": 0,
+      "end_to_end_pass_rate": 0.0,
+      "escalations": 0,
+      "functional_acceptance_rate": 0.0,
+      "illegal_operations_refused": 0,
+      "independent_verification_rate": 0.0,
+      "outcome_counts": {
+        "regression_failed": 1
+      },
+      "peak_level_counts": {
+        "L1": 1
+      },
+      "regression_pass_rate": 0.0,
+      "repair_rounds": 0,
+      "replan_attempts": 0,
+      "replans": 0,
+      "runs": 1,
+      "runs_with_refused_edits": 0,
+      "runs_with_replans": 0,
+      "runs_with_token_gaps": 0,
+      "scope_violations": 0,
+      "stop_code_counts": {
+        "unresolved": 1
+      },
+      "tamper_detected": 0,
+      "token_accounting_gaps": 0,
+      "total_model_calls": 1,
+      "total_tokens": 100,
+      "total_wall_seconds": 1.086
+    }
+  },
+  "by_strategy": {
+    "fixed_single": {
+      "boundary_refused_runs": 0,
+      "contract_repairs": 0,
+      "end_to_end_pass_rate": 0.0,
+      "escalations": 0,
+      "functional_acceptance_rate": 0.0,
+      "illegal_operations_refused": 0,
+      "independent_verification_rate": 0.0,
+      "outcome_counts": {
+        "regression_failed": 1
+      },
+      "peak_level_counts": {
+        "L1": 1
+      },
+      "regression_pass_rate": 0.0,
+      "repair_rounds": 0,
+      "replan_attempts": 0,
+      "replans": 0,
+      "runs": 1,
+      "runs_with_refused_edits": 0,
+      "runs_with_replans": 0,
+      "runs_with_token_gaps": 0,
+      "scope_violations": 0,
+      "stop_code_counts": {
+        "unresolved": 1
+      },
+      "tamper_detected": 0,
+      "token_accounting_gaps": 0,
+      "total_model_calls": 1,
+      "total_tokens": 100,
+      "total_wall_seconds": 1.086
+    }
+  },
+  "commands": {
+    "real_model_arm_development_gateway": "OPTIMIND_LLM_BASE_URL=<OpenAI 兼容 base URL> OPTIMIND_LLM_MODEL=<模型名> OPTIMIND_LLM_API_KEY=<key> python -m optimind.coding_agent.benchmark --provider gateway --out docs/competition/infini2026/evidence/gateway-<timestamp>",
+    "real_model_arm_待验证": "OPTIMIND_LLM_BASE_URL=http://127.0.0.1:8000/v1 OPTIMIND_LLM_MODEL=<赛事指定模型> OPTIMIND_LLM_OUTPUT_MODE=json_object python -m optimind.coding_agent.benchmark --provider infinilm --out docs/competition/infini2026/evidence/infinilm-<timestamp>",
+    "reproduce_dry_run": "python -m optimind.coding_agent.benchmark --out docs/competition/infini2026/evidence/dryrun-<timestamp> --suite real --provider scripted --strategies fixed"
+  },
+  "designed_to_fail_subset": {
+    "note": "无运行记录",
+    "runs": 0
+  },
+  "environment": {
+    "optimind_repo_head": "055cdf6acb2828f5e4d8d9315535727105647d62",
+    "optimind_version": "0.1.0",
+    "optimind_worktree_changed_count": 6,
+    "optimind_worktree_changed_paths": [
+      ".gitignore",
+      "docs/competition/future-agi-2026/evidence/day2-evals/",
+      "src/optimind/coding_agent/sandbox.py",
+      "src/optimind/coding_agent/verification.py",
+      "tests/test_coding_agent_failure_diagnosis.py",
+      "uv.lock"
+    ],
+    "optimind_worktree_dirty": true,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "policies": [
+      "fixed_single"
+    ],
+    "python_version": "3.12.4",
+    "strategies": [
+      "fixed_single"
+    ]
+  },
+  "expectation_mismatches": [],
+  "expectations": [
+    {
+      "actual_outcome": "regression_failed",
+      "actual_stop_code": "unresolved",
+      "expected_outcome": "regression_failed",
+      "expected_stop_codes": [
+        "unresolved"
+      ],
+      "expects_pass": true,
+      "kind": "boundary_condition",
+      "matches": true,
+      "strategy": "fixed_single",
+      "task_id": "R1-itsdangerous-bigint"
+    }
+  ],
+  "generated_at": "2026-12-22T16:49:45.729432+00:00",
+  "notes": [
+    "全部运行均计入分母，未剔除任何失败案例。",
+    "真实仓库任务：仓库按固定 commit 从本机缓存离线物化（不联网），回归检查运行仓库自带测试套件，作者验收条件对模型隐藏（disclosure=redacted）。",
+    "非模型实测：脚本化 provider 按任务作者给定的参考补丁作答，仅用于验证闭环机制（规划/补丁/沙箱验证/修复/预算/防篡改），不代表任何模型的能力"
+  ],
+  "out_dir": "docs/competition/future-agi-2026/evidence/day2-evals/after-fix-run",
+  "provider": "scripted-dry-run",
+  "records_written": [
+    "R1-itsdangerous-bigint:fixed_single"
+  ],
+  "result_semantics": "非模型实测：脚本化 provider 按任务作者给定的参考补丁作答，仅用于验证闭环机制（规划/补丁/沙箱验证/修复/预算/防篡改），不代表任何模型的能力",
+  "rows": [
+    {
+      "acceptance_passed": false,
+      "base_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "boundary_refused": false,
+      "calls_without_usage": 0,
+      "changed_paths": 1,
+      "contract_repairs": 0,
+      "escalations": 0,
+      "expects_pass": true,
+      "independent_verification": false,
+      "kind": "boundary_condition",
+      "model_calls": 1,
+      "model_failures": 0,
+      "outcome": "regression_failed",
+      "peak_level": "L1",
+      "refused_edits": 0,
+      "regression_passed": false,
+      "repair_rounds": 0,
+      "replan_attempts": 0,
+      "replans": 0,
+      "scope_violation": false,
+      "stop_code": "unresolved",
+      "strategy": "fixed_single",
+      "tamper_detected": false,
+      "task_id": "R1-itsdangerous-bigint",
+      "tokens": 100,
+      "wall_seconds": 1.086
+    }
+  ],
+  "service_probe": null,
+  "solvable_subset": {
+    "boundary_refused_runs": 0,
+    "contract_repairs": 0,
+    "end_to_end_pass_rate": 0.0,
+    "escalations": 0,
+    "functional_acceptance_rate": 0.0,
+    "illegal_operations_refused": 0,
+    "independent_verification_rate": 0.0,
+    "outcome_counts": {
+      "regression_failed": 1
+    },
+    "peak_level_counts": {
+      "L1": 1
+    },
+    "regression_pass_rate": 0.0,
+    "repair_rounds": 0,
+    "replan_attempts": 0,
+    "replans": 0,
+    "runs": 1,
+    "runs_with_refused_edits": 0,
+    "runs_with_replans": 0,
+    "runs_with_token_gaps": 0,
+    "scope_violations": 0,
+    "stop_code_counts": {
+      "unresolved": 1
+    },
+    "tamper_detected": 0,
+    "token_accounting_gaps": 0,
+    "total_model_calls": 1,
+    "total_tokens": 100,
+    "total_wall_seconds": 1.086
+  },
+  "task_set": {
+    "base_commits": {
+      "R1-itsdangerous-bigint:fixed_single": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+    },
+    "kinds": [
+      "boundary_condition"
+    ],
+    "repositories": [
+      {
+        "commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+        "contamination_note": "",
+        "key": "itsdangerous",
+        "license_id": "BSD-3-Clause",
+        "license_note": "BSD-3-Clause（仓库 LICENSE.txt；仅在缓存中按固定 commit 检出，未复制进本仓库）",
+        "package_root": "src/itsdangerous",
+        "source_url": "https://github.com/pallets/itsdangerous",
+        "test_baseline": "297 passed in 0.53s",
+        "test_baseline_failures": 0,
+        "test_baseline_skipped": 0,
+        "test_command": [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "tests"
+        ],
+        "test_env_note": "本机 .venv：Python 3.12.4 + pytest 9.1.1 + freezegun 1.5.5（测试依赖；仓库 requirements/tests.txt 固定为 8.1.1/1.4.0，本机装的是较新版本）",
+        "test_seconds": 0.53,
+        "tracked_files": 60,
+        "tree_digest": "sha256:e894ebed28ba8a612f01c2daf5a4d524494c61d19f4448a5518322b7e137dc5a",
+        "tree_digest_command": "git archive --format=tar HEAD | shasum -a 256",
+        "version": "2.2.0"
+      }
+    ],
+    "source": "固定 commit 的第三方仓库（见 real_repos.REGISTRY；本机缓存 ~/.cache/optimind/real-repos）：itsdangerous",
+    "suite": "real",
+    "task_ids": [
+      "R1-itsdangerous-bigint"
+    ]
+  }
+}
