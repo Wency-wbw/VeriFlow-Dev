@@ -3,7 +3,7 @@
 Team CW Nexus · Track 02 Engineering at enterprise scale ·
 branch `competition/future-agi-2026` · prepared 2026-12-22, target 2026-12-25.
 
-**Delivery status:** done for everything that does not require Future AGI cloud
+**Delivery status:** released to the independent public repository `Wency-wbw/VeriFlow-Dev` (Apache-2.0; see `LICENSE`, `NOTICE`, `README.md`) after clean-clone verification. Done for everything that does not require Future AGI cloud
 credentials. Future AGI cloud access is **pending approval**; no dashboard content
 or upload result is claimed or fabricated. Branch is committed but **not pushed**;
 repository visibility is unchanged pending the user's confirmation.
@@ -106,6 +106,7 @@ demo page / official eval). No second diagram is duplicated here.
   provided. Once keys are supplied, the platform-mode command above uploads the
   local traces and screenshots can be saved under `evidence/day1-tracing/`.
 - **Local visual artefacts that do exist:**
+  - `video/veriflow-dev-demo.mp4` — 2:35.9 narrated English demo video built from committed evidence (`video/VIDEO_NOTES.md`).
   - `evidence/day3-demo/demo.html` — static English page showing both live cases,
     their Future AGI local trace tables, the official eval score (8/8, 51/51, 1.0)
     and final verdicts. Open it in a browser to inspect or capture a screenshot.
@@ -192,11 +193,12 @@ global zero hallucination, 100% code correctness, or EGAR performance gains.
 - [x] Evidenced minimal defect fix with regression tests
 - [x] Fresh real-LLM end-to-end runs (success + tamper rejection; failures kept)
 - [x] Static English demo page with real diff, tests, trace table, eval score, verdict
-- [x] English README, install/run commands, architecture diagram, video script
+- [x] English README, install/run commands, architecture diagram, demo script and video (`video/veriflow-dev-demo.mp4`)
 - [x] Final test report and historical-vs-new statement
 - [x] Exactly three new management docs: `COMPETITION.md`, `PROGRESS.md`, `FINAL_DELIVERY.md`
 - [ ] Future AGI platform trace upload and dashboard screenshot — **blocked on
       `FI_API_KEY` / `FI_SECRET_KEY` (access pending approval)**; configuration-only
       step when provided
-- [ ] Git push / repository publication / competition submission — **not done,
-      pending explicit user confirmation**
+- [x] Git push / repository publication to independent repo `Wency-wbw/VeriFlow-Dev`
+      (owner-confirmed; clean-clone verification passed)
+- [ ] Competition submission — **not done, pending explicit user confirmation**

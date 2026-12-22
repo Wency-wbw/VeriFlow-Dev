@@ -48,3 +48,28 @@ reproduction pass; blocked by license, missing English demo video, pending
 Future AGI platform keys, and unconfirmed event-specific rule text. Candidate copy
 is ready for owner review in the isolated release-candidate directory.
 Nothing was pushed or published.
+
+
+## Post-audit release addendum (2026-12-22)
+
+The release blockers above were handled after the owner's explicit confirmation:
+
+- **License (gate 9): RESOLVED.** The project owner confirmed Apache License 2.0
+  and contributor authorization for CW Nexus contributors (Wency-wbw, liuchang).
+  `LICENSE` (full Apache 2.0 text), `NOTICE` and author information in `README.md`
+  were added to the release candidate. Third-party packages remain external
+  dependencies and are not relicensed or vendored.
+- **Demo video (gate 8): RESOLVED.** English narrated 1080p video produced from
+  the committed evidence: `video/veriflow-dev-demo.mp4` (2:35.9; transcript and
+  data sources in `video/VIDEO_NOTES.md`).
+- **README (gate 7):** finalized with the required sections and explicit
+  distinctions between 1239 original-repo tests and 252 standalone tests,
+  historical records and live reruns (including the R2 gateway timeout retries),
+  local Future AGI evaluation and pending cloud upload, and the static nature of
+  `demo.html`.
+- **Publication (gate 10):** candidate pushed only to the independent repository
+  `Wency-wbw/VeriFlow-Dev` after setting it Private; verification from a clean
+  remote clone; then changed to Public. The original `Wency-wbw/optimind`
+  repository and all its branches remain Private and were not pushed to.
+- **Still pending / unconfirmed:** Future AGI cloud access (no upload, no
+  dashboard claimed) and the unconfirmed event-specific written rule text.
