@@ -271,8 +271,14 @@ def build_spans(record: RunRecord) -> list[TraceSpan]:
         "veriflow.outcome": str(outcome),
         "veriflow.stop_code": str(stop_code),
         "veriflow.model_calls": _int(usage.get("model_calls")),
+        # The root span carries the run total only as the custom ``veriflow.tokens``
+        # attribute. ``gen_ai.usage.total_tokens`` is deliberately *not* set here:
+        # the platform aggregates that standard attribute across the tree, so a
+        # root total plus the LLM children's per-step deltas double-counts the run
+        # (observed as 42.7K vs the recorded 21,356 tokens for R2 and 5,860 vs
+        # 2,930 for A3). The children's deltas sum to this total by construction
+        # (planning is ``total - steps``), so platform totals now match the record.
         "veriflow.tokens": _int(usage.get("total_tokens")),
-        "gen_ai.usage.total_tokens": _int(usage.get("total_tokens")),
         "veriflow.wall_seconds": round(float(record.header.seconds), 3),
         "veriflow.repair_rounds": repair_rounds,
         "veriflow.escalations": escalations,

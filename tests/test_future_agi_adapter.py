@@ -26,6 +26,7 @@ from optimind.integrations.future_agi.exporter import (
 )
 from optimind.integrations.future_agi.trace import (
     SCHEMA_VERSION,
+    build_spans,
     build_trace_document,
 )
 
@@ -296,6 +297,48 @@ def test_span_tree_covers_the_minimum_trace_and_hierarchy() -> None:
     assert final.attributes["veriflow.outcome"] == "passed"
     assert final.attributes["veriflow.stop_code"] == "finished"
     assert final.attributes["veriflow.diff_lines"] == 2
+
+
+def test_root_span_does_not_duplicate_gen_ai_token_total() -> None:
+    spans = build_spans(_record())
+    root = next(span for span in spans if span.kind == "agent_run")
+    assert root.attributes["veriflow.tokens"] == 1000
+    assert "gen_ai.usage.total_tokens" not in root.attributes
+    # Standard GenAI usage attributes live only on leaf LLM spans; the platform
+    # aggregates them across the tree, so their sum must equal the recorded total.
+    llm_totals = [
+        int(span.attributes["gen_ai.usage.total_tokens"])
+        for span in spans
+        if "gen_ai.usage.total_tokens" in span.attributes
+    ]
+    assert llm_totals
+    assert sum(llm_totals) == root.attributes["veriflow.tokens"]
+    # Other aggregate-looking spans stay free of the standard usage attribute.
+    for span in spans:
+        if "gen_ai.usage.total_tokens" in span.attributes:
+            assert span.kind == "llm_inference"
+
+
+def test_platform_status_omits_description_for_non_error() -> None:
+    from opentelemetry.trace import StatusCode
+
+    document = build_trace_document(
+        _record(), export_target="future-agi-platform", project_name="p"
+    )
+    tracer = _FakeTracer()
+    emit_spans(
+        tracer,
+        document.spans,
+        run_started_at=document.run_started_at,
+        context_factory=lambda parent: parent,
+    )
+    by_name = {span.name: span for span in tracer.spans}
+    root = by_name["veriflow.agent_run"]
+    assert root.status.status_code is StatusCode.OK
+    assert root.status.description in (None, "")
+    error_span = by_name["llm_inference.step2.EDIT"]
+    assert error_span.status.status_code is StatusCode.ERROR
+    assert error_span.status.description == "edit_failed"
 
 
 def test_trace_is_metadata_only_redacts_details_and_never_contains_diff_or_key() -> None:

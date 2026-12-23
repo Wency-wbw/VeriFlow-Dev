@@ -84,9 +84,12 @@ def emit_spans(
             status_class = otel_trace.Status
 
             def status_factory(status: SpanStatus, description: str) -> Any:
+                # OpenTelemetry only defines a status description for ERROR; passing
+                # one with OK makes the SDK/exporters warn ("description is only
+                # valid for ERROR status"), so non-error spans stay description-free.
                 if status == "error":
                     return status_class(status_code.ERROR, description)
-                return status_class(status_code.OK, description)
+                return status_class(status_code.OK)
 
         if context_factory is None:
             context_factory = otel_trace.set_span_in_context

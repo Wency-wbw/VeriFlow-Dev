@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optimind"
-version = "0.1.0"
+version = "1.0.1"
 description = "VeriFlow-Dev: an evidence-gated coding agent with independent verification"
 requires-python = ">=3.12"
 dependencies = [

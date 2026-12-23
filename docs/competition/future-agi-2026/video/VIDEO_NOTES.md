@@ -1,11 +1,12 @@
 # Demo video — VeriFlow-Dev × Future AGI Hacks
 
 File: `veriflow-dev-demo.mp4`
-Duration: **2:35.9** (within the required 2–3 minutes)
+Duration: **2:57.0** (within the required 2–3 minutes; V1.0.1 adds the real Future AGI Dashboard slide)
 Format: 1920×1080 H.264 video + AAC English narration (macOS `say`, voice Samantha)
-Generated: 2026-12-22 from the committed run records, local traces, static
-`demo.html` and official `agent-learn eval` results in this repository. No
-recorded value was altered for the video.
+Generated: 2026-12-23 from the committed run records, local traces, static
+`demo.html`, official `agent-learn eval` results and the owner-provided real
+Future AGI Dashboard screenshots in this repository. No recorded value was
+altered for the video.
 
 ## Narration transcript
 
@@ -42,18 +43,24 @@ recorded value was altered for the video.
    fifty of fifty-one assertions, zero point nine eight zero four, to eight of
    eight and fifty-one of fifty-one, score one point zero. This is a small
    suite, not a claim of zero hallucination.
-7. Future AGI cloud access is pending approval, so every trace is a local-file
-   export with platform uploaded false. Nothing was uploaded; no dashboard is
-   claimed. Evaluation also ran locally, without an API key. The demo page on
-   the right is static, generated from committed records; it is not a live
-   interactive system.
-8. We keep failures too: one policy-limited failure and one expectation
-   mismatch are listed on the page. In the final audit, a clean-candidate live
-   rerun reproduced the tamper rejection; two retries of the success case hit an
-   external gateway timeout, recorded rather than hidden. The original
+7. Future AGI cloud access was approved. The two historical live-run traces
+   were uploaded to project veriflow-dev and accepted, with Trace Tree and
+   Agent Graph: R2 status OK, and A3 status ERROR for the rejected tamper. The
+   dashboard exposed a real token accounting bug: it summed root and child
+   spans, showing forty-two point seven thousand instead of twenty-one thousand
+   three hundred fifty-six. Version one point zero point one removes the root
+   standard token attribute; fixed traces now sum to the recorded totals. The
+   zero dollar cost field is not an actual inference cost.
+8. Each trace is metadata-only: no prompts, source code, diffs or credentials.
+   The static demo page is generated from committed records and is not a live
+   interactive system. Platform uploads are exports of the recorded runs, not
+   new inference.
+9. We keep failures too: a policy-limited failure and an expectation mismatch,
+   plus the earlier gateway timeout retries on the success case. The original
    development repository has one thousand two hundred thirty-nine tests
-   passing; this standalone delivery repository has two hundred fifty-two.
-   Apache two point zero licensed. Thank you.
+   passing; this standalone delivery repository has two hundred fifty-four.
+   Post-fix dashboard re-upload is pending the credentialed run. Apache two
+   point zero licensed. Thank you.
 
 ## Evidence used on screen
 
@@ -63,13 +70,17 @@ recorded value was altered for the video.
 - Local traces: `evidence/day3-demo/traces/*.trace.json`
 - Eval before/after: `evidence/day2-evals/eval-before.json`, `eval-after.json`
 - Static page: `evidence/day3-demo/demo.html`
+- Real Future AGI Dashboard screenshots (owner-provided, before the V1.0.1 token fix): `evidence/day3-demo/dashboard/dashboard-r2-before-token-fix.png`, `dashboard-a3-before-token-fix.png`
+- Fixed traces: `evidence/day3-demo/traces-v1.0.1/`
 - Retry timeout record: `PUBLIC_RELEASE_AUDIT.md` gate 6
 
 ## Explicit distinctions shown in the video
 
 - Recorded live run (2026-12-22) vs historical/pre-sprint run records.
-- Local Future AGI trace/evaluation vs Future AGI cloud upload (pending approval,
-  nothing uploaded).
+- Local Future AGI trace/evaluation vs cloud OTLP export of the same historical
+  runs (not new inference); dashboard screenshots are labelled before the
+  V1.0.1 token fix, and post-fix dashboard re-upload is explicitly pending.
+- Dashboard `$0.00` cost is not an actual inference cost.
 - Static `demo.html` evidence page (not a live interactive system).
 - Original development repository (1239 tests) vs this standalone delivery
-  repository (252 tests).
+  repository (254 tests).
