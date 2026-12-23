@@ -8,6 +8,27 @@ Future AGI tracing and evaluation.
 **Version:** 1.0.1 (2026-12-23) · base public snapshot 2026-12-22
 **License:** Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE))
 
+## VeriFlow Skill Edition (development preview)
+
+Use the host coding agent you already have, then verify its edits with the
+VeriFlow engine. The new `prepare` command records a human-approved Git base,
+editable scope and acceptance assertions; `verify` checks a disposable copy
+against the original contract, including pytest execution counts and test-node
+identity. No separate LLM API or Future AGI key is required for this local gate.
+The installed `veriflow` command provides direct CLI access.
+
+- **[Install and use the Skill](skills/veriflow/references/quickstart.md)**
+  (Claude Code / Codex, or direct Python CLI)
+- [Agent instructions](skills/veriflow/SKILL.md)
+- [Competitive and reliability audit](docs/skill/COMPETITIVE_AUDIT.md)
+  and [raw benchmark results](docs/skill/benchmark-results.json)
+
+Current scope is trusted Python/pytest projects with a clean, green Git baseline.
+This preview produces evidence about the declared checks; it does not guarantee
+correctness, provide a hardened sandbox, or replace trusted CI. The sections
+below describe the preserved historical v1.0.1 competition release and evidence;
+new Skill benchmark results are separately labeled above.
+
 ## Project Overview
 
 VeriFlow-Dev edits a real repository and then proves the edit with an

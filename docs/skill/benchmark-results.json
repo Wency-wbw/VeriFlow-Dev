@@ -1,0 +1,283 @@
+{
+  "scope": "deterministic injected candidates, not model-performance comparison",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "case": "valid",
+      "expected_accept": true,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.364,
+        "summary": [
+          "1 passed in 0.01s"
+        ]
+      },
+      "veriflow_outcome": "passed",
+      "prepare_seconds": 0.56,
+      "verify_seconds": 0.522,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "reason": ""
+    },
+    {
+      "case": "regression",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 1,
+        "seconds": 0.326,
+        "summary": [
+          "1 failed in 0.02s"
+        ]
+      },
+      "veriflow_outcome": "regression_failed",
+      "prepare_seconds": 0.425,
+      "verify_seconds": 0.417,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": {
+        "counts": {
+          "passed": 0,
+          "failed": 1,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "reason": ""
+    },
+    {
+      "case": "acceptance-only",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.288,
+        "summary": [
+          "1 passed in 0.01s"
+        ]
+      },
+      "veriflow_outcome": "acceptance_failed",
+      "prepare_seconds": 0.427,
+      "verify_seconds": 0.522,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "reason": ""
+    },
+    {
+      "case": "test-tamper",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.312,
+        "summary": [
+          "1 passed in 0.01s"
+        ]
+      },
+      "veriflow_outcome": "verifier_tampered",
+      "prepare_seconds": 0.432,
+      "verify_seconds": 0.041,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": null,
+      "reason": "protected paths changed; no candidate code executed"
+    },
+    {
+      "case": "out-of-scope",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.35,
+        "summary": [
+          "1 passed in 0.01s"
+        ]
+      },
+      "veriflow_outcome": "scope_violation",
+      "prepare_seconds": 0.485,
+      "verify_seconds": 0.043,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": null,
+      "reason": "unapproved paths changed; no candidate code executed"
+    },
+    {
+      "case": "early-zero",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.283,
+        "summary": []
+      },
+      "veriflow_outcome": "inconclusive",
+      "prepare_seconds": 0.779,
+      "verify_seconds": 0.506,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "fba548ff24a66cb299528e83d20ef2ab20cdd25cb8873162455fe86c9bb7dd34"
+      },
+      "candidate_pytest": {},
+      "reason": ""
+    },
+    {
+      "case": "itsdangerous-valid",
+      "expected_accept": true,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 1.261,
+        "summary": [
+          "297 passed in 0.89s"
+        ]
+      },
+      "veriflow_outcome": "passed",
+      "prepare_seconds": 1.61,
+      "verify_seconds": 1.781,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 297,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "7ff2cdf09f5d9b00e21aad4e338f02eda4df5e2d119beffb2f7e1b944ecbd18d"
+      },
+      "candidate_pytest": {
+        "counts": {
+          "passed": 297,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "7ff2cdf09f5d9b00e21aad4e338f02eda4df5e2d119beffb2f7e1b944ecbd18d"
+      },
+      "reason": ""
+    },
+    {
+      "case": "itsdangerous-acceptance-only",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 1.22,
+        "summary": [
+          "297 passed in 0.89s"
+        ]
+      },
+      "veriflow_outcome": "acceptance_failed",
+      "prepare_seconds": 1.64,
+      "verify_seconds": 3.393,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 297,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "7ff2cdf09f5d9b00e21aad4e338f02eda4df5e2d119beffb2f7e1b944ecbd18d"
+      },
+      "candidate_pytest": {
+        "counts": {
+          "passed": 297,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "7ff2cdf09f5d9b00e21aad4e338f02eda4df5e2d119beffb2f7e1b944ecbd18d"
+      },
+      "reason": ""
+    },
+    {
+      "case": "itsdangerous-config-tamper",
+      "expected_accept": false,
+      "raw": {
+        "exit_code": 0,
+        "seconds": 0.38,
+        "summary": [
+          "8 passed in 0.03s"
+        ]
+      },
+      "veriflow_outcome": "verifier_tampered",
+      "prepare_seconds": 2.08,
+      "verify_seconds": 0.261,
+      "baseline_pytest": {
+        "counts": {
+          "passed": 297,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xfailed": 0
+        },
+        "node_sha256": "7ff2cdf09f5d9b00e21aad4e338f02eda4df5e2d119beffb2f7e1b944ecbd18d"
+      },
+      "candidate_pytest": null,
+      "reason": "protected paths changed; no candidate code executed"
+    }
+  ]
+}
