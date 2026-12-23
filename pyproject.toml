@@ -11,6 +11,9 @@ dependencies = [
   "pydantic>=2.12,<3",
 ]
 
+[project.scripts]
+veriflow = "optimind.coding_agent.skill_cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1", "opentelemetry-api>=1.20"]
 future-agi = ["fi-instrumentation-otel==1.5.2"]

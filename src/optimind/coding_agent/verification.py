@@ -473,6 +473,8 @@ are not readable from disk while tests run.
 """
 import os as _os
 import sys as _sys
+import hashlib as _hashlib
+import json as _json
 
 import pytest as _pytest_pkg
 from _pytest.outcomes import Skipped as _Skipped, XFailed as _XFailed
@@ -539,6 +541,7 @@ def _snapshot():
 
 _SNAPSHOT = _snapshot()
 _COUNTS = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0, "xfailed": 0}
+_EXECUTED_NODE_IDS = set()
 
 
 @_pytest_pkg.hookimpl(hookwrapper=True, tryfirst=True)
@@ -549,6 +552,7 @@ def pytest_runtest_makereport(item, call):
     # ``wasxfail`` set. Counting the leftover exception as a failure made a
     # suite with one expected failure look contradictory (exit 0, one "failed")
     # and turned a clean regression run into INCONCLUSIVE.
+    _EXECUTED_NODE_IDS.add(item.nodeid)
     outcome = yield
     report = outcome.get_result()
     when = getattr(call, "when", "")
@@ -584,6 +588,8 @@ def pytest_sessionfinish(session, exitstatus):
     problems = _integrity_problems(session)
     _record("pytest_integrity:" + ("ok" if not problems else ",".join(problems)))
     _record("pytest_raw:" + ",".join(f"{key}={value}" for key, value in _COUNTS.items()))
+    nodes = _json.dumps(sorted(_EXECUTED_NODE_IDS), ensure_ascii=True).encode("ascii")
+    _record("pytest_nodes:" + _hashlib.sha256(nodes).hexdigest())
     _record("pytest_sessionfinish:" + str(int(exitstatus)))
 
 
@@ -992,6 +998,7 @@ def check_regression(
     allow_network: bool = False,
     skipped_large: Iterable[str] = (),
     baseline_skipped: int | None = None,
+    observations: dict | None = None,
 ) -> CheckOutcome:
     """Run the repository's own suite; a pre-existing failure is not a regression.
 
@@ -1077,6 +1084,8 @@ def check_regression(
     session_ok = (not is_pytest) or session_status == result.exit_code
     integrity = _integrity_problem(events) if is_pytest else None
     raw = _raw_counts(events) if is_pytest else None
+    if observations is not None and raw is not None:
+        observations.update(counts=raw, node_sha256=_event_value(events, "pytest_nodes:"))
     raw_failures = (raw or {}).get("failed", 0) + (raw or {}).get("errors", 0)
     raw_skipped = (raw or {}).get("skipped", 0)
     if result.timed_out:
@@ -1269,6 +1278,7 @@ def verify(
     baseline_skipped: int | None = None,
     regression_timeout: float = 600.0,
     allow_network: bool = False,
+    regression_observations: dict | None = None,
 ) -> VerificationReport:
     """Run the whole verdict, short-circuiting on the two fatal checks.
 
@@ -1335,6 +1345,7 @@ def verify(
             timeout_seconds=regression_timeout,
             allow_network=allow_network,
             skipped_large=workspace.skipped_large,
+            observations=regression_observations,
         )
     )
     for criterion in acceptance:
