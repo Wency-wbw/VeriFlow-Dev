@@ -133,8 +133,8 @@ def test_demo_page_has_required_sections_and_escapes_html(tmp_path: Path) -> Non
         assert heading in page
     # Metadata only, and the two exports are never conflated.
     assert "platform_uploaded=false" in page or "false" in page
-    assert "pending approval" in page
-    assert "No spans were uploaded" in page
+    assert "cloud access was approved" in page
+    assert "local-file export" in page
     # Values from the artefacts are HTML-escaped, not injected.
     assert "<b>bold</b>" not in page
     assert "&lt;b&gt;bold&lt;/b&gt;" in page

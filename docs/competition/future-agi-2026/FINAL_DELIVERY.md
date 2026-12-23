@@ -3,10 +3,18 @@
 Team CW Nexus · Track 02 Engineering at enterprise scale ·
 branch `competition/future-agi-2026` · prepared 2026-12-22, target 2026-12-25.
 
-**Delivery status:** released to the independent public repository `Wency-wbw/VeriFlow-Dev` (Apache-2.0; see `LICENSE`, `NOTICE`, `README.md`) after clean-clone verification. Done for everything that does not require Future AGI cloud
-credentials. Future AGI cloud access is **pending approval**; no dashboard content
-or upload result is claimed or fabricated. Branch is committed but **not pushed**;
-repository visibility is unchanged pending the user's confirmation.
+**Delivery status (updated 2026-12-23, V1.0.1):** released to the independent
+public repository `Wency-wbw/VeriFlow-Dev` under Apache-2.0 (`LICENSE`, `NOTICE`,
+`README.md`). Future AGI cloud access was approved; the two historical live-run
+traces were uploaded to project `veriflow-dev` and accepted (R2 OK / `passed` /
+54.7 s; A3 ERROR / `verifier_tampered` / 19.1 s). A token double-counting bug
+found in the first upload was fixed and verified by a real re-upload: the
+dashboard now shows **21.4K (= 21,356)** for R2 and **2,930** for A3, matching
+the RunRecords; all four traces (pre- and post-fix) remain on the platform. The
+demo video and dashboard screenshots were updated; details in
+`evidence/day3-demo/PLATFORM_V1.0.1.md`. Competition submission is still **not
+done**, pending explicit user confirmation. Statements below that describe
+cloud access as pending are the original 2026-12-22 record.
 
 ## 1. README (English)
 
@@ -101,12 +109,15 @@ demo page / official eval). No second diagram is duplicated here.
 
 ## 3. Trace and Eval screenshots
 
-- **Platform screenshots: not available yet.** Future AGI cloud access is pending
-  approval, and no upload was attempted. No mock or reconstructed dashboard image is
-  provided. Once keys are supplied, the platform-mode command above uploads the
-  local traces and screenshots can be saved under `evidence/day1-tracing/`.
+- **Platform screenshots (updated 2026-12-23):** real owner-provided Future AGI
+  dashboard screenshots are committed under `evidence/day3-demo/dashboard/` —
+  `dashboard-*-before-token-fix.png` (first upload; showed 42.7K / 5,860) and
+  `dashboard-*-after-token-fix.jpg` (post-V1.0.1 re-upload; 21.4K = 21,356 and
+  2,930, matching the RunRecords). See `evidence/day3-demo/PLATFORM_V1.0.1.md`.
+  (At the original 2026-12-22 delivery no cloud access existed and none was
+  claimed or fabricated.)
 - **Local visual artefacts that do exist:**
-  - `video/veriflow-dev-demo.mp4` — 2:35.9 narrated English demo video built from committed evidence (`video/VIDEO_NOTES.md`).
+  - `video/veriflow-dev-demo.mp4` — 2:57.1 narrated English demo video built from committed evidence, including the real post-fix dashboard screenshots (`video/VIDEO_NOTES.md`).
   - `evidence/day3-demo/demo.html` — static English page showing both live cases,
     their Future AGI local trace tables, the official eval score (8/8, 51/51, 1.0)
     and final verdicts. Open it in a browser to inspect or capture a screenshot.
@@ -157,6 +168,12 @@ local mode was used for evaluation. The agent runtime, verifier and EGAR logic a
 reused unchanged from prior verified work. Every number on screen comes from the
 committed run records."
 
+> **Note (2026-12-23):** this §4 script is the original 2026-12-22 version. The
+> shipped video `video/veriflow-dev-demo.mp4` (2:57.1) follows the updated
+> transcript in `video/VIDEO_NOTES.md`, where the "pending approval" lines are
+> replaced by the post-fix cloud acceptance (dashboard shows 21.4K = 21,356 for
+> R2 and 2,930 for A3, matching the records).
+
 ## 5. Final test report
 
 | Check | Result |
@@ -170,6 +187,11 @@ committed run records."
 
 Commands and details: `evidence/day1-tracing/NOTE.md`,
 `evidence/day2-evals/NOTE.md`, `evidence/day3-demo/NOTE.md`.
+
+**V1.0.1 (2026-12-23):** standalone delivery repository **254 passed** (252 + 2
+new regression tests for the cloud token/status fix), Ruff clean; the original
+development repository remains at **1239 passed**. RunRecords, EGAR, core agent,
+independent verifier and historical experiment results are unchanged.
 
 ## 6. Historical vs new achievement statement
 
@@ -196,9 +218,10 @@ global zero hallucination, 100% code correctness, or EGAR performance gains.
 - [x] English README, install/run commands, architecture diagram, demo script and video (`video/veriflow-dev-demo.mp4`)
 - [x] Final test report and historical-vs-new statement
 - [x] Exactly three new management docs: `COMPETITION.md`, `PROGRESS.md`, `FINAL_DELIVERY.md`
-- [ ] Future AGI platform trace upload and dashboard screenshot — **blocked on
-      `FI_API_KEY` / `FI_SECRET_KEY` (access pending approval)**; configuration-only
-      step when provided
+- [x] Future AGI platform trace upload and dashboard screenshot — completed
+      2026-12-23: first upload, V1.0.1 token/status fix, post-fix re-upload
+      accepted (`evidence/day3-demo/PLATFORM_V1.0.1.md`; screenshots in
+      `evidence/day3-demo/dashboard/`)
 - [x] Git push / repository publication to independent repo `Wency-wbw/VeriFlow-Dev`
       (owner-confirmed; clean-clone verification passed)
 - [ ] Competition submission — **not done, pending explicit user confirmation**

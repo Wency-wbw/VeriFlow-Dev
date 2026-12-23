@@ -73,3 +73,34 @@ The release blockers above were handled after the owner's explicit confirmation:
   repository and all its branches remain Private and were not pushed to.
 - **Still pending / unconfirmed:** Future AGI cloud access (no upload, no
   dashboard claimed) and the unconfirmed event-specific written rule text.
+  *(2026-12-23: the cloud-access item is superseded — see the V1.0.1 addendum
+  below; the event-rule text remains unconfirmed.)*
+
+
+## V1.0.1 addendum (2026-12-23)
+
+- **Future AGI cloud access: RESOLVED / ACCEPTED.** Access was approved; the two
+  historical live-run traces (R2, A3) were uploaded to project `veriflow-dev` and
+  the dashboard shows Trace Tree + Agent Graph (R2 Status OK / `passed` / 54.7 s;
+  A3 Status ERROR / `verifier_tampered` / 19.1 s).
+- **Token double count found and fixed (V1.0.1).** The first upload aggregated
+  `gen_ai.usage.total_tokens` across root and leaf spans (R2 displayed 42.7K vs
+  record 21,356; A3 5,860 vs 2,930 — exactly 2×). The fix keeps the run total
+  only in the custom root attribute `veriflow.tokens` and stops setting an
+  OpenTelemetry status description on non-error spans; 2 regression tests. This
+  is a display-accounting fix, not an inference-efficiency improvement.
+- **Post-fix re-upload accepted.** The owner re-uploaded the fixed traces; the
+  dashboard now shows **21.4K (= 21,356)** for R2 and **2,930** for A3, matching
+  the RunRecords, with all four traces (pre- and post-fix) retained. Real
+  screenshots (before/after) and upload mirrors are committed under
+  `evidence/day3-demo/dashboard/` and `evidence/day3-demo/traces-v1.0.1/`;
+  details in `evidence/day3-demo/PLATFORM_V1.0.1.md`. The post-fix upload
+  console log was not retained, so the OpenTelemetry warning's removal is
+  evidenced by the unit test, not by a log.
+- **Deliverables refreshed:** `video/veriflow-dev-demo.mp4` (2:57.1; dashboard
+  slide uses post-fix screenshots), `demo.html` banner regenerated (generator +
+  test updated), `README.md`, `FINAL_DELIVERY.md`, `PROGRESS.md` Day 5.
+  Standalone suite **254 passed**, Ruff clean; RunRecords, EGAR, core agent,
+  independent verifier and historical experiment results unchanged.
+- **Still unconfirmed:** the event-specific written rule text and competition
+  submission (not sent, awaiting explicit user confirmation).

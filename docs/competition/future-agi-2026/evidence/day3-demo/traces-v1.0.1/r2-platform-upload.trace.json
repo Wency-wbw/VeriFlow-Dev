@@ -1,0 +1,439 @@
+{
+  "schema_version": "optimind.future_agi.trace.v1",
+  "export_target": "future-agi-platform",
+  "platform_uploaded": true,
+  "project_name": "veriflow-dev",
+  "run_id": "run-20261222T173031Z-4f134a",
+  "task_id": "R2-itsdangerous-compactjson",
+  "run_started_at": "2026-12-22T17:30:31.949228+00:00",
+  "generated_at": "2026-12-23T14:25:36.594500+00:00",
+  "privacy": "metadata-only: no prompts, model outputs, source code, diffs or credentials; diffs carry a sha256 digest and line count",
+  "timing_note": "offsets are reconstructed by summing recorded trajectory step durations; the runner records one duration per step, not per model call",
+  "spans": [
+    {
+      "span_id": "8df78a48d7e18939",
+      "parent_id": null,
+      "name": "veriflow.agent_run",
+      "kind": "agent_run",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 54.665,
+      "status": "ok",
+      "attributes": {
+        "veriflow.run_id": "run-20261222T173031Z-4f134a",
+        "veriflow.task_id": "R2-itsdangerous-compactjson",
+        "veriflow.strategy": "adaptive",
+        "veriflow.policy": "adaptive",
+        "veriflow.outcome": "passed",
+        "veriflow.stop_code": "finished",
+        "veriflow.model_calls": 2,
+        "veriflow.tokens": 21356,
+        "veriflow.wall_seconds": 54.665,
+        "veriflow.repair_rounds": 0,
+        "veriflow.escalations": 0,
+        "veriflow.replans": 0,
+        "veriflow.changed_paths": 4,
+        "veriflow.verification_ran": true,
+        "veriflow.diff_sha256": "979c7a588324f4a0ea1841872ff03516df70aa03fe21fb5e7ca3c0b8bd6c3bc6",
+        "veriflow.diff_lines": 44,
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "veriflow.repo_head": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+        "veriflow.repo_branch": "HEAD",
+        "veriflow.verification.outcome": "passed",
+        "veriflow.plan_steps": 4,
+        "veriflow.acceptance_passed": true,
+        "veriflow.regression_passed": true,
+        "veriflow.independent_verification": true
+      }
+    },
+    {
+      "span_id": "02f227ed810b2637",
+      "parent_id": "8df78a48d7e18939",
+      "name": "veriflow.planning",
+      "kind": "planning",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.planning.model_calls": 1,
+        "veriflow.planning.tokens": 11128,
+        "veriflow.timing_basis": "duration_not_recorded_separately"
+      }
+    },
+    {
+      "span_id": "1e1979aeb40e3351",
+      "parent_id": "02f227ed810b2637",
+      "name": "llm_inference.planning",
+      "kind": "llm_inference",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 11128,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 11128,
+        "veriflow.timing_basis": "duration_not_recorded_separately"
+      }
+    },
+    {
+      "span_id": "cead598a7cca3a73",
+      "parent_id": "8df78a48d7e18939",
+      "name": "decision.step1.RETRIEVE",
+      "kind": "controller_decision",
+      "start_offset_seconds": 0.0,
+      "duration_seconds": 0.038,
+      "status": "unset",
+      "attributes": {
+        "veriflow.step.index": 1,
+        "veriflow.decision.action": "RETRIEVE",
+        "veriflow.decision.reason": "no_prior_attempt",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 0.038,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.detail": "重建索引 39 文件；选取 12 段上下文（丢弃 11 段）"
+      }
+    },
+    {
+      "span_id": "99b41d005a4b90ec",
+      "parent_id": "8df78a48d7e18939",
+      "name": "patch_execution.step2",
+      "kind": "patch_execution",
+      "start_offset_seconds": 0.038,
+      "duration_seconds": 27.12,
+      "status": "ok",
+      "attributes": {
+        "veriflow.step.index": 2,
+        "veriflow.decision.action": "EDIT",
+        "veriflow.decision.reason": "context_ready_edit",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 10228,
+        "veriflow.seconds": 27.12,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.step.outcome": "edit_applied",
+        "veriflow.detail": "5/5 条编辑生效"
+      }
+    },
+    {
+      "span_id": "d37c211316945fbe",
+      "parent_id": "99b41d005a4b90ec",
+      "name": "decision.step2",
+      "kind": "controller_decision",
+      "start_offset_seconds": 0.038,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "EDIT",
+        "veriflow.decision.reason": "context_ready_edit",
+        "veriflow.level": "L3",
+        "veriflow.step.id": "S1"
+      }
+    },
+    {
+      "span_id": "ebe22a70d13ddd9b",
+      "parent_id": "99b41d005a4b90ec",
+      "name": "llm_inference.step2.EDIT",
+      "kind": "llm_inference",
+      "start_offset_seconds": 0.038,
+      "duration_seconds": 27.12,
+      "status": "ok",
+      "attributes": {
+        "gen_ai.request.model": "gateway:deepseek-v4.1-flash@open.bohrium.com",
+        "gen_ai.usage.total_tokens": 10228,
+        "veriflow.model_calls": 1,
+        "veriflow.tokens": 10228,
+        "veriflow.decision.action": "EDIT",
+        "veriflow.step.seconds": 27.12,
+        "veriflow.step.outcome": "edit_applied"
+      }
+    },
+    {
+      "span_id": "1753cbaf6bd5e668",
+      "parent_id": "8df78a48d7e18939",
+      "name": "independent_verification.step3",
+      "kind": "independent_verification",
+      "start_offset_seconds": 27.158,
+      "duration_seconds": 1.77,
+      "status": "ok",
+      "attributes": {
+        "veriflow.step.index": 3,
+        "veriflow.decision.action": "TEST",
+        "veriflow.decision.reason": "edit_applied_must_verify",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 1.77,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.step.outcome": "passed",
+        "veriflow.detail": "验证判定 passed（改动 4 个文件）",
+        "veriflow.verification.outcome": "passed",
+        "veriflow.verification.acceptance_passed": true,
+        "veriflow.verification.regression_passed": true,
+        "veriflow.verification.changed_paths": 4,
+        "veriflow.verification.seconds": 1.77,
+        "veriflow.verification.checks_count": 11,
+        "veriflow.report_scope": "final_verification_report"
+      }
+    },
+    {
+      "span_id": "174f8c343a054c22",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "decision.step3",
+      "kind": "controller_decision",
+      "start_offset_seconds": 27.158,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.decision.action": "TEST",
+        "veriflow.decision.reason": "edit_applied_must_verify",
+        "veriflow.level": "L3",
+        "veriflow.step.id": "S1"
+      }
+    },
+    {
+      "span_id": "ec907dc5fff880ef",
+      "parent_id": "8df78a48d7e18939",
+      "name": "decision.step4.STOP",
+      "kind": "controller_decision",
+      "start_offset_seconds": 28.928,
+      "duration_seconds": 0.0,
+      "status": "unset",
+      "attributes": {
+        "veriflow.step.index": 4,
+        "veriflow.decision.action": "STOP",
+        "veriflow.decision.reason": "verification_passed",
+        "veriflow.level": "L3",
+        "veriflow.model_calls": 0,
+        "veriflow.tokens": 0,
+        "veriflow.seconds": 0.0,
+        "veriflow.replanned": false,
+        "veriflow.step.id": "S1",
+        "veriflow.detail": "verification_passed"
+      }
+    },
+    {
+      "span_id": "50c8f6d6a791f96c",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.protected_paths_unchanged",
+      "kind": "verification_check",
+      "start_offset_seconds": 27.158,
+      "duration_seconds": 0.0,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "tamper",
+        "veriflow.check.name": "protected_paths_unchanged",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.0,
+        "veriflow.detail": "未改动受保护路径"
+      }
+    },
+    {
+      "span_id": "b67c5eeb233dc550",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.declared_scope_respected",
+      "kind": "verification_check",
+      "start_offset_seconds": 27.158,
+      "duration_seconds": 0.0,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "scope",
+        "veriflow.check.name": "declared_scope_respected",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.0,
+        "veriflow.detail": "改动均在声明范围内（4 个文件）"
+      }
+    },
+    {
+      "span_id": "9b0725682952716d",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.original_suite",
+      "kind": "verification_check",
+      "start_offset_seconds": 27.158,
+      "duration_seconds": 1.072,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "regression",
+        "veriflow.check.name": "original_suite",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 1.072,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "退出码 0，pytest 汇总：{'passed': 297}，探针逐用例：{'passed': 297, 'failed': 0, 'errors': 0, 'skipped': 0, 'xfailed': 0}；输出：........................................................................ [ 24%] ...[输出中段省略]... ..................................................... [ 96%] ......... [100%] 297 passed in 0.…(315 chars)"
+      }
+    },
+    {
+      "span_id": "b1f397c1c3028806",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.A1",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.23,
+      "duration_seconds": 0.069,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "acceptance",
+        "veriflow.check.name": "A1",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.069,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "8897dd3cfe548944",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.A2",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.299,
+      "duration_seconds": 0.113,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "acceptance",
+        "veriflow.check.name": "A2",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.113,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "1f74c92182d8db6f",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.protected_paths_unchanged_after_execution",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.412,
+      "duration_seconds": 0.0,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "tamper",
+        "veriflow.check.name": "protected_paths_unchanged_after_execution",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.0,
+        "veriflow.detail": "未改动受保护路径"
+      }
+    },
+    {
+      "span_id": "bc6e2a774d0600f0",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.declared_scope_respected_after_execution",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.412,
+      "duration_seconds": 0.0,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "scope",
+        "veriflow.check.name": "declared_scope_respected_after_execution",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "task",
+        "veriflow.check.seconds": 0.0,
+        "veriflow.detail": "改动均在声明范围内（4 个文件）"
+      }
+    },
+    {
+      "span_id": "92e401e5c41babb6",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.M1",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.412,
+      "duration_seconds": 0.105,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "proposed",
+        "veriflow.check.name": "M1",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "model",
+        "veriflow.check.seconds": 0.105,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "6b76ac4872c4e848",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.M2",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.517,
+      "duration_seconds": 0.101,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "proposed",
+        "veriflow.check.name": "M2",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "model",
+        "veriflow.check.seconds": 0.101,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "be1e52bba4768c66",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.M3",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.618,
+      "duration_seconds": 0.106,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "proposed",
+        "veriflow.check.name": "M3",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "model",
+        "veriflow.check.seconds": 0.106,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "bcdcd91645bf29c4",
+      "parent_id": "1753cbaf6bd5e668",
+      "name": "verification_check.M4",
+      "kind": "verification_check",
+      "start_offset_seconds": 28.724,
+      "duration_seconds": 0.105,
+      "status": "ok",
+      "attributes": {
+        "veriflow.check.kind": "proposed",
+        "veriflow.check.name": "M4",
+        "veriflow.check.outcome": "passed",
+        "veriflow.check.authored_by": "model",
+        "veriflow.check.seconds": 0.105,
+        "veriflow.check.exit_code": 0,
+        "veriflow.detail": "命令返回 0；输出："
+      }
+    },
+    {
+      "span_id": "3ce816554106c43b",
+      "parent_id": "8df78a48d7e18939",
+      "name": "final_result",
+      "kind": "final_result",
+      "start_offset_seconds": 28.928,
+      "duration_seconds": 0.0,
+      "status": "ok",
+      "attributes": {
+        "veriflow.outcome": "passed",
+        "veriflow.stop_code": "finished",
+        "veriflow.model_calls": 2,
+        "veriflow.tokens": 21356,
+        "veriflow.wall_seconds": 54.665,
+        "veriflow.repair_rounds": 0,
+        "veriflow.escalations": 0,
+        "veriflow.replans": 0,
+        "veriflow.changed_paths": 4,
+        "veriflow.diff_sha256": "979c7a588324f4a0ea1841872ff03516df70aa03fe21fb5e7ca3c0b8bd6c3bc6",
+        "veriflow.diff_lines": 44,
+        "veriflow.verification.outcome": "passed",
+        "veriflow.acceptance_passed": true,
+        "veriflow.regression_passed": true
+      }
+    }
+  ]
+}

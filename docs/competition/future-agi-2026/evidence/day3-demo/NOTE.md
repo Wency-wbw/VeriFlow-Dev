@@ -63,8 +63,11 @@ Metadata only (no prompts, source code, diffs or credentials; diff is a sha256).
 
 Sections: Repository and Task · Agent Execution · Code Diff · Verification Results ·
 Future AGI Trace · Evaluation Score · Final Verdict, plus a table of all live runs
-(failures kept) and a banner stating that Future AGI cloud access is pending approval
-and no spans were uploaded. Every value is read from the named files.
+(failures kept) and a banner stating the current cloud status: Future AGI cloud
+access was approved on 2026-12-23 and separate metadata-only uploads of these
+historical runs were accepted on the platform, while every trace rendered on the
+page remains a local-file export (`platform_uploaded=false`) and the page itself
+makes no network request. Every value is read from the named files.
 
 ## Evaluation
 
@@ -90,12 +93,17 @@ or edited for Day 3.
   needed; no evaluation system rewrite**. The local/keyless mode is the documented
   default, so local scores are legitimate official-tool results, not a substitute.
 - If judges want platform-backed scoring or dashboard views, that requires Future AGI
-  API keys (access currently pending approval); once provided, only configuration
-  and upload are needed — no core architecture change.
+  API keys (approved and used by the owner on 2026-12-23); only configuration and
+  upload are needed — no core architecture change.
 
 ## Platform status
 
-`FI_API_KEY` / `FI_SECRET_KEY` are not provided (user confirmed the application is
-pending approval). No uploads, no fabricated dashboard or screenshots. The platform
-path in the adapter still refuses to run without credentials; when keys arrive, the
-documented `--mode platform` command uploads the same metadata-only spans.
+**Updated 2026-12-23.** `FI_API_KEY` / `FI_SECRET_KEY` were provided to the project
+owner only; the owner uploaded the two historical live-run traces to project
+`veriflow-dev` with the documented `--mode platform` command, first before and then
+after the V1.0.1 fix (the first upload exposed a token double count that V1.0.1
+removed; the post-fix re-upload shows 21.4K = 21,356 and 2,930, matching the
+records). Real dashboard screenshots are committed under
+`evidence/day3-demo/dashboard/`; details in `evidence/day3-demo/PLATFORM_V1.0.1.md`.
+Nothing was fabricated, and the uploads remain metadata-only exports of the
+2026-12-22 recorded runs — not new inference.

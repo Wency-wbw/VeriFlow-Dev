@@ -29,10 +29,13 @@ from pathlib import Path
 from typing import Any
 
 PLATFORM_NOTE = (
-    "Future AGI cloud access is pending approval. No spans were uploaded to the "
-    "Future AGI platform; every trace on this page is a local-file export "
-    "(export_target=local-file, platform_uploaded=false) of real recorded runs. "
-    "Evaluation ran locally with the official Future AGI SDK "
+    "Updated 2026-12-23 — Future AGI cloud access was approved, and a "
+    "separate metadata-only upload of these historical runs to project "
+    "veriflow-dev is accepted on the platform (dashboard screenshots under "
+    "evidence/day3-demo/dashboard/; details in PLATFORM_V1.0.1.md). Every trace "
+    "on this page is still a local-file export (export_target=local-file, "
+    "platform_uploaded=false) of real recorded runs, and this static page makes "
+    "no network request. Evaluation ran locally with the official Future AGI SDK "
     "agent-learning-kit 0.3.9 (agent-learn eval, offline/keyless)."
 )
 

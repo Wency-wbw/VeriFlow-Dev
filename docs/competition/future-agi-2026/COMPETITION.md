@@ -74,7 +74,7 @@ flowchart LR
     E --> A[Future AGI trace adapter<br/>local file | platform]
     E --> P[Static English demo page]
     E --> Q[Official agent-learning-kit eval suite<br/>deterministic assertions]
-    A --> D[Local trace JSON<br/>platform upload pending approval]
+    A --> D[Local trace JSON<br/>platform upload — accepted 2026-12-23]
     Q --> F[Eval JSON / Markdown]
 ```
 

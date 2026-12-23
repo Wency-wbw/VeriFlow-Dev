@@ -33,7 +33,7 @@ Target: 2026-12-25.
 ## Day 3 — live demo, local trace/eval, lightweight demo page (done)
 
 - Cloud API key removed as a delivery gate; platform access stays "pending approval"
-  and nothing is uploaded or claimed as uploaded.
+  and nothing is uploaded or claimed as uploaded (superseded 2026-12-23 — see Day 5).
 - Fresh live runs (real development gateway `deepseek-v4.1-flash@open.bohrium.com`,
   not the organiser model), records preserved under `evidence/day3-demo/`:
   - R2-itsdangerous-compactjson / adaptive → **passed / finished** (54.66 s, 21,356
@@ -58,7 +58,7 @@ Target: 2026-12-25.
   0.9804 → 1.0; fix of failure-diagnosis truncation; 6 new regression tests.
 - Full suite: **1239 passed**. Details: `evidence/day3-demo/NOTE.md`.
 
-## Day 4 — Delivery (done, pending platform keys and push confirmation)
+## Day 4 — Delivery (done — superseded by Day 5: public release and cloud acceptance)
 
 - `COMPETITION.md`: project brief, reuse inventory, historical-vs-new separation,
   Mermaid architecture diagram, evidence map, licensing/authorisation notes.
@@ -73,6 +73,38 @@ Target: 2026-12-25.
   Future AGI cloud keys pending approval, and unconfirmed event-specific rule
   text; candidate copy in an isolated directory outside the repository
   (clean-env 252 tests passed, offline trace/eval/demo page reproduced).
+
+## Day 5 — cloud acceptance, V1.0.1, public release (2026-12-23, done)
+
+- **Public release:** independent public repository `Wency-wbw/VeriFlow-Dev`
+  (Apache-2.0, `LICENSE` / `NOTICE`), sanitized snapshot `11316ad` published and
+  verified from a fresh clone. The original private `optimind` repository and its
+  branches were not published or modified.
+- **Cloud acceptance (owner, 2026-12-23):** the two historical live-run traces
+  (R2, A3) were uploaded to Future AGI project `veriflow-dev`; dashboard shows
+  Trace Tree + Agent Graph — R2 Status OK / `passed` / 54.7 s; A3 Status ERROR /
+  `verifier_tampered` / 19.1 s.
+- **Token double count found:** the first upload aggregated
+  `gen_ai.usage.total_tokens` across root and leaf LLM spans — R2 displayed
+  42.7K vs record 21,356; A3 displayed 5,860 vs record 2,930 (exactly 2×).
+- **V1.0.1 fix:** root keeps the run total only as custom `veriflow.tokens`;
+  standard usage stays on LLM leaves; non-error spans no longer set an
+  OpenTelemetry status description. 2 new regression tests; standalone suite
+  **254 passed**, Ruff clean; RunRecords / EGAR / agent / verifier / historical
+  results unchanged.
+- **Post-fix re-upload (owner):** dashboard now shows **21.4K (= 21,356)** for
+  R2 and **2,930** for A3, matching the RunRecords; all four traces (pre- and
+  post-fix) remain on the platform. Real screenshots committed in
+  `evidence/day3-demo/dashboard/` (before and after); upload mirrors in
+  `evidence/day3-demo/traces-v1.0.1/*-platform-upload.trace.json`; details in
+  `evidence/day3-demo/PLATFORM_V1.0.1.md`. A display-accounting fix, not an
+  inference-efficiency change.
+- **OpenTelemetry warning:** no post-fix upload console log was retained, so the
+  warning's disappearance rests on the unit test, stated as such in the docs.
+- **Deliverables updated:** `video/veriflow-dev-demo.mp4` (2:57.1; dashboard
+  slide uses the post-fix screenshots), `demo.html` banner (generator + test),
+  `README.md`, `FINAL_DELIVERY.md`, `VIDEO_NOTES.md`, `dashboard/README.md`.
+- Competition submission still not sent — awaiting explicit user confirmation.
 
 ## Standing constraints
 
